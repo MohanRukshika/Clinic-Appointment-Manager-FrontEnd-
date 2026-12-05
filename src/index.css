@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme{
+  
+      --color-primary: #0C2A4E;    /* Dark navy — header and primary buttons */
+      --color-secondary: #1A3D63; /* Deep blue — secondary buttons */
+      --color-accent: #1C546C; /* Teal blue — links and highlights */
+      --color-background: #F5F5F5; /* Light gray — page background */
+}
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
