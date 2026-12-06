@@ -1,5 +1,6 @@
 import { Route,Routes } from 'react-router-dom'
 import HomePage from './pages/homePage'
+import Login from './pages/loginPage'
 import './App.css'
 
 function App() {
@@ -8,7 +9,7 @@ function App() {
     <>
       <Routes>
         <Route path='/' element={<HomePage />} />
-        <Route path='/login' element={<h1>Login</h1>}/>
+        <Route path='/login' element={<Login />} />
       </Routes>
     </>
   )
