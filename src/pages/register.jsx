@@ -4,7 +4,7 @@ import { useState } from "react";
 import api from "../utils/api";
 import toast from "react-hot-toast";
 
-export default function register(){
+export default function Register(){
     const [name,setName] = useState("");
     const [email,setEmail] = useState("");
     const [password,setPassword] = useState("");
@@ -21,8 +21,7 @@ export default function register(){
         }
 
         try{
-            const data = await api.post("/users/createUser",{name,email,password});
-            const role = data.user;
+            await api.post("/users/createUser",{name,email,password});
 
             toast.success("Registered successfully")
             navigate("/login")

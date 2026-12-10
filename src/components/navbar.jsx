@@ -24,7 +24,7 @@ export default function Navbar() {
         {/* Center: Grouped Navigation Links (wraps neatly underneath on small screens) */}
         <nav className="order-3 md:order-2 w-full md:w-auto flex items-center justify-center gap-6 sm:gap-8 pt-2.5 md:pt-0 border-t border-white/10 md:border-none">
           <Link
-            to="/make-appointments"
+            to="/search-appointments"
             className="text-white/90 hover:text-white text-sm sm:text-base lg:text-lg font-semibold transition-colors"
           >
             Make Appointments

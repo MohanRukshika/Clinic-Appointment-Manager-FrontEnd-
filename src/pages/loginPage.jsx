@@ -19,7 +19,13 @@ export default function Login() {
 
       localStorage.setItem("token", data.token);
       localStorage.setItem("role", role);
-      navigate(role === "admin" ? "/admin" : "/");
+      
+      if(role==="admin"){
+        navigate("/admin")
+      }else{
+        navigate("/");
+      }
+      
     } catch (error) {
       toast.error(error.response?.data?.message ?? "Unable to sign in. Please try again.");
     }
@@ -74,12 +80,6 @@ export default function Login() {
                 >
                   Password
                 </label>
-                <Link
-                  to="/forgot-password"
-                  className="text-xs text-[#7CD5C7] hover:underline font-medium shrink-0"
-                >
-                  Forgot password?
-                </Link>
               </div>
               <input
                 onChange={
