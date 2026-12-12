@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../utils/api"
 import DoctorCard from "../components/doctorCard";
+import LoadingAnimation from "../components/loadingAnimation";
 import toast from "react-hot-toast";
 
 export default function SearchAppointments() {
@@ -31,6 +32,8 @@ export default function SearchAppointments() {
     const [date,setDate]=useState("");
     const [doctors, setDoctors] = useState([]);
     const [filters, setFilters] = useState({});
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
     useEffect(() => {
         const controller = new AbortController();
@@ -44,8 +47,12 @@ export default function SearchAppointments() {
                 if (!controller.signal.aborted) setDoctors(data);
             } catch (error) {
                 if (!controller.signal.aborted) {
-                    toast.error(error.response?.data?.message ?? "Unable to load doctors. Please try again.");
+                    const message = error.response?.data?.message ?? "Unable to load doctors. Please try again.";
+                    setError(message);
+                    toast.error(message);
                 }
+            } finally {
+                if (!controller.signal.aborted) setLoading(false);
             }
         }
 
@@ -55,6 +62,8 @@ export default function SearchAppointments() {
 
     function findAppointments(event) {
         event.preventDefault();
+        setLoading(true);
+        setError("");
         setFilters({
             specialization,
             doctorName: doctor.trim(),
@@ -63,6 +72,8 @@ export default function SearchAppointments() {
     }
 
     function clearFilters() {
+        setLoading(true);
+        setError("");
         setSpecialization("");
         setDoctor("");
         setDate("");
@@ -122,10 +133,19 @@ export default function SearchAppointments() {
                 </div>
             </form>
 
+            <div className="mt-6">
+                {loading && <LoadingAnimation label="Loading doctors..." />}
+                {error && <p className="text-sm text-rose-800">{error}</p>}
+                {!loading && !error && doctors.length === 0 && (
+                    <p className="text-sm text-slate-600">No doctors found.</p>
+                )}
+            </div>
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {doctors.map((doctor) => (
+                {!loading && !error && doctors.map((doctor) => (
                     <DoctorCard
                         key={doctor._id}
+                        doctorId={doctor._id}
+                        appointmentDate={filters.appointmentDate || doctor.AvailableDate?.slice(0, 10)}
                         name={doctor.name}
                         specialization={doctor.specialization}
                         doctorImage={doctor.doctorImage}

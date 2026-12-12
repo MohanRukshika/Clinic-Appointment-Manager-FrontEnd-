@@ -5,3 +5,7 @@ const api = axios.create({
 });
 
 export default api;
+
+export function doctorPhotoUrl(image) {
+    return image?.startsWith("/doctors/") ? api.getUri({ url: image }) : image;
+}

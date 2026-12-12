@@ -4,6 +4,5 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   devtools: false,
-  envDir: '..',
   plugins: [react(), tailwindcss()],
 })

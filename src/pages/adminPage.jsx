@@ -1,11 +1,15 @@
-import { Link, Route, Routes } from "react-router-dom";
+import { Link, Navigate, Route, Routes } from "react-router-dom";
 import EditAppointmentPage from "./AdminPages/editAppointments";
 import EditDoctors from "./AdminPages/editDoctors";
 import ViewAllAppointment from "./AdminPages/viewAllAppointments";
 import DoctorsPage from "./AdminPages/doctors";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.webp";
+import AccountMenu from "../components/accountMenu";
 
 export default function AdminPage() {
+    const token = localStorage.getItem("token");
+    if (!token || localStorage.getItem("role") !== "admin") return <Navigate to="/login" replace />;
+
     return (
         <div className="w-full h-screen flex border-[10px] border-primary overflow-hidden">
 
@@ -17,6 +21,10 @@ export default function AdminPage() {
                     className="w-[200px] object-cover mx-auto my-5"
                     alt="logo"
                 />
+
+                <div className="flex justify-end px-6 pb-4">
+                    <AccountMenu token={token} />
+                </div>
 
                 <Link
                     to="/admin"

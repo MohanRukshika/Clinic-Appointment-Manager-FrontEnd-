@@ -1,4 +1,5 @@
 import {Link} from 'react-router-dom';
+import { doctorPhotoUrl } from '../utils/api';
 
 export default function DoctorCard(props) {
 
@@ -6,11 +7,13 @@ export default function DoctorCard(props) {
         <div className="flex flex-col bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition duration-300">
 
             {/* Doctor Image */}
-            <div className="relative h-32 bg-gray-100">
+            <div className="relative aspect-[4/3] bg-gray-100">
                 <img
-                    src={props.doctorImage}
+                    src={doctorPhotoUrl(props.doctorImage)}
+                    loading="lazy"
+                    decoding="async"
                     alt={props.name + "'s image"}
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-contain"
                 />
 
                 {/* Availability Status */}
@@ -55,14 +58,25 @@ export default function DoctorCard(props) {
                 </div>
 
                 {/* Appointment Button */}
-                <Link to="/makeAppointment">
-                <button
-                    disabled={!props.availability}
-                    className="w-full mt-auto py-2 rounded-lg bg-[#0C2A4E] text-sm text-white font-medium hover:bg-[#1A3D63] transition disabled:bg-gray-300 disabled:cursor-not-allowed"
-                >
-                    Make Appointment
-                </button>
-                </Link>
+                {props.availability ? (
+                    <Link
+                        to="/makeAppointment"
+                        state={{
+                            doctorId: props.doctorId,
+                            doctorName: props.name,
+                            specialization: props.specialization,
+                            appointmentDate: props.appointmentDate,
+                            appointmentTime: props.availabilityTime,
+                        }}
+                        className="mt-auto rounded-lg bg-[#0C2A4E] py-2 text-center text-sm font-medium text-white transition hover:bg-[#1A3D63]"
+                    >
+                        Make Appointment
+                    </Link>
+                ) : (
+                    <button type="button" disabled className="mt-auto cursor-not-allowed rounded-lg bg-gray-300 py-2 text-sm font-medium text-white">
+                        Make Appointment
+                    </button>
+                )}
             </div>
         </div>
     );
