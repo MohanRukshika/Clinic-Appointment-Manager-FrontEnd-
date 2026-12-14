@@ -23,7 +23,7 @@ export default function AccountMenu({ token }) {
     }
 
     return (
-        <details
+        <details name="header-menus"
             className="relative"
             onKeyDown={event => {
                 if (event.key === "Escape" && event.currentTarget.open) {

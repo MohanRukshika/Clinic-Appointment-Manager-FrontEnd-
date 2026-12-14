@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 
 export default function HomePage() {
     return (
-        <main className="relative isolate flex flex-1 items-center bg-primary">
-            <img src={heroImg} alt="" width={1774} height={887} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-right" />
-            <div className="absolute inset-0 -z-10 bg-linear-to-r from-primary/90 via-primary/70 to-primary/20 sm:to-transparent" />
-            <div className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 lg:px-16">
+        <main className="relative isolate flex flex-1 items-end bg-primary sm:items-center">
+            <img src={heroImg} alt="" width={1774} height={887} fetchPriority="high" className="absolute inset-0 -z-20 h-[68%] w-full object-cover object-[81%_center] sm:h-full sm:object-right" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-b from-transparent from-30% to-primary to-68% sm:bg-linear-to-r sm:from-primary/90 sm:from-0% sm:via-primary/70 sm:to-transparent sm:to-100%" />
+            <div className="mx-auto w-full max-w-7xl px-6 pt-64 pb-12 sm:px-10 sm:py-16 lg:px-16">
                 <h1 className="max-w-lg text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
                     Your care, on your schedule.
                 </h1>
